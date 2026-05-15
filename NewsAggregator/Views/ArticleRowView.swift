@@ -60,6 +60,16 @@ struct ArticleRowView: View {
                     .lineSpacing(2)
             }
 
+            // Also covered by other sources
+            if !article.relatedSources.isEmpty {
+                Text("Also: \(article.relatedSources.joined(separator: ", "))".uppercased())
+                    .font(.custom("Georgia", size: 9))
+                    .tracking(1.2)
+                    .foregroundStyle(.black.opacity(0.45))
+                    .lineLimit(2)
+                    .padding(.top, 2)
+            }
+
             // Thin divider
             Rectangle()
                 .fill(.black.opacity(0.15))

@@ -20,6 +20,9 @@ struct Article: Identifiable, Hashable {
     let language: LanguageCode
     let isTranslated: Bool
 
+    /// Other sources that published the same story (set by deduplication).
+    let relatedSources: [String]
+
     init(
         id: UUID = UUID(),
         title: String,
@@ -31,7 +34,8 @@ struct Article: Identifiable, Hashable {
         originalTitle: String? = nil,
         originalDescription: String? = nil,
         language: LanguageCode = .english,
-        isTranslated: Bool = false
+        isTranslated: Bool = false,
+        relatedSources: [String] = []
     ) {
         self.id = id
         self.title = title
@@ -44,6 +48,24 @@ struct Article: Identifiable, Hashable {
         self.originalDescription = originalDescription
         self.language = language
         self.isTranslated = isTranslated
+        self.relatedSources = relatedSources
+    }
+
+    func withRelatedSources(_ sources: [String]) -> Article {
+        Article(
+            id: id,
+            title: title,
+            description: description,
+            link: link,
+            publishedDate: publishedDate,
+            source: source,
+            imageURL: imageURL,
+            originalTitle: originalTitle,
+            originalDescription: originalDescription,
+            language: language,
+            isTranslated: isTranslated,
+            relatedSources: sources
+        )
     }
 
     var relativeDate: String {

@@ -72,15 +72,18 @@ final class NewsFeedViewModel: ObservableObject {
         // Translate non-English articles if translation service is available
         isLoading = false
 
+        let processed: [Article]
         if let translationService = translationService {
             isTranslating = true
-            let translatedArticles = await translateArticles(result.articles, using: translationService)
-            articles = translatedArticles.sorted { $0.publishedDate > $1.publishedDate }
+            processed = await translateArticles(result.articles, using: translationService)
             isTranslating = false
         } else {
-            // No translation service, use articles as-is
-            articles = result.articles
+            processed = result.articles
         }
+
+        // Cluster cross-source duplicates so the same story doesn't appear N times.
+        // Done after translation so Hindi titles can match their English counterparts.
+        articles = ArticleDeduplicator.deduplicate(processed)
 
         if hasErrors && articles.isEmpty {
             showingErrors = true
